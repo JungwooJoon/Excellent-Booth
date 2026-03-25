@@ -86,7 +86,7 @@ async def create_booth(request: Request, name: str = Form(...), location: str = 
     await new_booth.insert()
 
     # domain_url에 /booth를 포함시켜 QR이 올바른 경로를 가리키도록 함
-    domain_url = str(request.base_url).rstrip("/") + "/booth"
+    domain_url = str(request.base_url).rstrip("/")
 
     # QR 생성 (qr_service.py에 generate_booth_qr 함수가 있어야 함)
     qr_path = generate_booth_qr(new_booth.booth_id, name, domain_url)
